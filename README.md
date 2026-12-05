@@ -2,7 +2,22 @@
 
 Keeps data roaming enabled on BYD DiLink's built-in U-SIM. It sets `data_roaming` and every `data_roaming<subId>` key in Settings.Global to 1, puts them back if anything resets them, and re-applies them on every boot.
 
-## Install (car with wireless ADB enabled)
+## Quick setup on the car (Remote ADB Shell app → 127.0.0.1 : 5555)
+
+1. Download the APK in the car's browser and install it: https://github.com/fadyelgawly/byd-roam-fix/raw/main/RoamFix.apk
+2. Paste this into the on-car shell as one line (no `adb shell` prefix):
+
+```
+pm grant com.fadyelgawly.roamfix android.permission.WRITE_SECURE_SETTINGS && pm grant com.fadyelgawly.roamfix android.permission.READ_PHONE_STATE && am start -n com.fadyelgawly.roamfix/.MainActivity
+```
+
+3. Optional check. It should print `1`:
+
+```
+settings get global data_roaming
+```
+
+## Install from a laptop (wireless ADB)
     adb connect <car-ip>:5555
     adb install -r RoamFix.apk
     adb shell pm grant com.fadyelgawly.roamfix android.permission.WRITE_SECURE_SETTINGS
